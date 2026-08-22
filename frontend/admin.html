@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art Fits — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <!-- Login screen -->
+  <div id="loginScreen" class="admin-login">
+    <form id="loginForm" class="admin-login__card">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">Art Fits</span>
+      </div>
+      <h1>Admin sign in</h1>
+      <label>Password
+        <input type="password" name="password" required autofocus>
+      </label>
+      <p id="loginError" class="admin-login__error" hidden></p>
+      <button type="submit" class="btn btn--accent btn--full">Sign in</button>
+      <a href="/" class="admin-login__back">&larr; Back to store</a>
+    </form>
+  </div>
+
+  <!-- Admin dashboard -->
+  <div id="dashboard" class="admin-shell" hidden>
+    <aside class="admin-sidebar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">Art Fits</span>
+      </div>
+      <nav class="admin-nav">
+        <button class="admin-nav__item admin-nav__item--active" data-panel="products">Products</button>
+        <button class="admin-nav__item" data-panel="orders">Orders</button>
+      </nav>
+      <a href="/" class="admin-nav__store">View storefront &rarr;</a>
+      <button id="logoutBtn" class="admin-nav__logout">Log out</button>
+    </aside>
+
+    <main class="admin-main">
+
+      <!-- Products panel -->
+      <section id="panel-products" class="admin-panel">
+        <div class="admin-panel__grid">
+
+          <div class="admin-card">
+            <h2>Add a new product</h2>
+            <form id="productForm" class="admin-form">
+              <label>Product name
+                <input type="text" name="name" required placeholder="e.g. Denim Jacket">
+              </label>
+              <label>Category
+                <input type="text" name="category" required placeholder="e.g. Men's Wear" list="categoryList">
+                <datalist id="categoryList"></datalist>
+              </label>
+              <div class="admin-form__row">
+                <label>Price (KSh)
+                  <input type="number" name="price" min="0" step="1" required>
+                </label>
+                <label>Stock
+                  <input type="number" name="stock" min="0" step="1" value="0">
+                </label>
+              </div>
+              <label>Description
+                <textarea name="description" rows="3" placeholder="Fit, material, care notes..."></textarea>
+              </label>
+              <label>Product image
+                <input type="file" name="image" accept="image/*">
+              </label>
+              <button type="submit" class="btn btn--accent btn--full">Upload product</button>
+              <p id="productFormMsg" class="admin-form__msg" hidden></p>
+            </form>
+          </div>
+
+          <div class="admin-card admin-card--wide">
+            <div class="admin-card__head">
+              <h2>Current products</h2>
+              <span id="productCount" class="catalog__count"></span>
+            </div>
+            <div id="adminProductList" class="admin-product-list"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Orders panel -->
+      <section id="panel-orders" class="admin-panel" hidden>
+        <div class="admin-card admin-card--wide">
+          <div class="admin-card__head">
+            <h2>Orders</h2>
+            <span id="orderCount" class="catalog__count"></span>
+          </div>
+          <div id="orderList" class="order-list"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
