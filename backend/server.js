@@ -13,12 +13,15 @@ const PORT = process.env.PORT || 3000;
 
 const allowedOrigins = (process.env.FRONTEND_URL || '')
   .split(',')
-  .map(origin => origin.trim())
+  .map(origin => origin.trim().replace(/\/$/, ''))
   .filter(Boolean);
 app.use(cors({
   origin: allowedOrigins.length === 0
     ? true
-    : (origin, callback) => callback(null, !origin || allowedOrigins.includes(origin))
+    : (origin, callback) => {
+        const normalizedOrigin = origin ? origin.replace(/\/$/, '') : origin;
+        callback(null, !origin || allowedOrigins.includes(normalizedOrigin));
+      }
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

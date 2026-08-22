@@ -88,8 +88,9 @@ like Render or Railway:
 3. Set the start command to `npm start` and build command to `npm install`.
 4. Add environment variables `ADMIN_PASSWORD` and `JWT_SECRET` in the
    host's dashboard (don't commit your real `.env` file).
-5. Set `FRONTEND_URL` on Render to your Vercel deployment URL. The frontend
-  uses `https://artfits.onrender.com` as its production API origin.
+5. Set `FRONTEND_URL` on Render to your Vercel domain(s), separated by commas
+  with no trailing slash. The frontend uses `https://artfits.onrender.com` as
+  its production API origin.
 6. Note: `data/db.json` and `uploads/` are stored on disk. Cheap hosting
    tiers often use ephemeral disks that reset on redeploy — if that happens,
    look at the host's "persistent disk / volume" option, or migrate to a
