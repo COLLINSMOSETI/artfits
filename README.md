@@ -102,3 +102,4 @@ like Render or Railway:
 - **Multiple admin accounts** — currently there's one shared password; add
   a `users` collection if you want per-staff logins.
 - **Product variants** — sizes/colors per product, if you need them.
+"# artfits" 
