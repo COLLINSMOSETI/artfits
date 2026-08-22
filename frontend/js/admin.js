@@ -1,5 +1,8 @@
 // public/js/admin.js
-const API = '/api';
+const API_ORIGIN = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? window.location.origin
+  : 'https://artfits.onrender.com';
+const API = `${API_ORIGIN}/api`;
 
 const el = {
   loginScreen: document.getElementById('loginScreen'),
@@ -28,6 +31,10 @@ function authHeaders() {
 
 function money(n) {
   return 'KSh ' + Number(n).toLocaleString('en-KE');
+}
+
+function assetUrl(url) {
+  return url && url.startsWith('/') ? `${API_ORIGIN}${url}` : url;
 }
 
 function showToast(message, isError = false) {
@@ -112,7 +119,7 @@ function renderProductList(products) {
   el.adminProductList.innerHTML = products.map(p => `
     <div class="admin-product-row" data-id="${p.id}">
       <div class="admin-product-row__thumb">
-        ${p.image ? `<img src="${p.image}" alt="">` : ''}
+        ${p.image ? `<img src="${assetUrl(p.image)}" alt="">` : ''}
       </div>
       <div>
         <div class="admin-product-row__name">${escapeHtml(p.name)}</div>

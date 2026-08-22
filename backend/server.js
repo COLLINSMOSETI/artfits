@@ -11,7 +11,15 @@ const { login } = require('./auth');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+const allowedOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean);
+app.use(cors({
+  origin: allowedOrigins.length === 0
+    ? true
+    : (origin, callback) => callback(null, !origin || allowedOrigins.includes(origin))
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

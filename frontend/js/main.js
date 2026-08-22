@@ -2,7 +2,10 @@
 // Storefront logic: fetch products from the API, render the grid,
 // manage a cart in localStorage, and submit checkout as an order.
 
-const API = '/api';
+const API_ORIGIN = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? window.location.origin
+  : 'https://artfits.onrender.com';
+const API = `${API_ORIGIN}/api`;
 const state = {
   products: [],
   categories: [],
@@ -35,6 +38,10 @@ const el = {
 
 function money(n) {
   return 'KSh ' + Number(n).toLocaleString('en-KE');
+}
+
+function assetUrl(url) {
+  return url && url.startsWith('/') ? `${API_ORIGIN}${url}` : url;
 }
 
 function showToast(message, isError = false) {
@@ -85,7 +92,7 @@ function renderProducts() {
     card.innerHTML = `
       <div class="product-card__image">
         ${p.image
-          ? `<img src="${p.image}" alt="${escapeHtml(p.name)}">`
+          ? `<img src="${assetUrl(p.image)}" alt="${escapeHtml(p.name)}">`
           : `<span class="product-card__placeholder">${escapeHtml(p.name[0] || 'A')}</span>`}
       </div>
       <div class="product-card__body">
@@ -159,7 +166,7 @@ function renderCart() {
       row.className = 'cart-item';
       row.innerHTML = `
         <div class="cart-item__thumb">
-          ${item.image ? `<img src="${item.image}" alt="">` : ''}
+          ${item.image ? `<img src="${assetUrl(item.image)}" alt="">` : ''}
         </div>
         <div class="cart-item__info">
           <p class="cart-item__name">${escapeHtml(item.name)}</p>
