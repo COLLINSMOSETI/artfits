@@ -2,9 +2,7 @@
 // Storefront logic: fetch products from the API, render the grid,
 // manage a cart in localStorage, and submit checkout as an order.
 
-const API_ORIGIN = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-  ? window.location.origin
-  : 'https://artfits.onrender.com';
+const API_ORIGIN = 'https://artfits.onrender.com';
 const API = `${API_ORIGIN}/api`;
 const state = {
   products: [],

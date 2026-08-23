@@ -1,7 +1,5 @@
 // public/js/admin.js
-const API_ORIGIN = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-  ? window.location.origin
-  : 'https://artfits.onrender.com';
+const API_ORIGIN = 'https://artfits.onrender.com';
 const API = `${API_ORIGIN}/api`;
 
 const el = {

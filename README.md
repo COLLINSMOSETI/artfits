@@ -89,8 +89,8 @@ like Render or Railway:
 4. Add environment variables `ADMIN_PASSWORD` and `JWT_SECRET` in the
    host's dashboard (don't commit your real `.env` file).
 5. Set `FRONTEND_URL` on Render to your Vercel domain(s), separated by commas
-  with no trailing slash. The frontend uses `https://artfits.onrender.com` as
-  its production API origin.
+  with no trailing slash. Both the local and deployed frontends use
+  `https://artfits.onrender.com` as their API origin, so they share one catalog.
 6. Note: `data/db.json` and `uploads/` are stored on disk. Cheap hosting
    tiers often use ephemeral disks that reset on redeploy — if that happens,
    look at the host's "persistent disk / volume" option, or migrate to a
